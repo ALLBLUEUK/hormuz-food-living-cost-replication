@@ -47,6 +47,10 @@ function _to_gpu_params_sf(params)
     G3_gpu = permutedims(reshape(G_gpu, J, N, J), (1, 3, 2))
     Din3_gpu = reshape(Din_gpu, N, J, N)
     kappa_hat3_gpu = reshape(kappa_hat_gpu, N, J, N)
+    # Fixed within a counterfactual; computing these once avoids repeated 3D GPU allocations.
+    invT_gpu = vec(one(Ttype) ./ T_gpu)
+    A_term_gpu = A_hat_gpu .^ reshape(invT_gpu, J, 1)
+    kappa_term_gpu = kappa_hat3_gpu .^ (-reshape(invT_gpu, 1, J, 1))
 
     return (
         T = T_gpu,
@@ -63,6 +67,9 @@ function _to_gpu_params_sf(params)
         G3 = G3_gpu,
         Din3 = Din3_gpu,
         kappa_hat3 = kappa_hat3_gpu,
+        invT = invT_gpu,
+        A_term = A_term_gpu,
+        kappa_term = kappa_term_gpu,
         J = J,
         N = N
     )
@@ -70,30 +77,27 @@ end
 
 const WFLOOR = 1.0e-7   # floor on sector wages so log(W) stays finite when a sector collapses
 
-function dinprime_sf(c, pf, params)
-    T = params.T; Din3 = params.Din3; A_hat = params.A_hat; kappa_hat3 = params.kappa_hat3
+function dinprime_sf!(Dinp, c, pf, params)
+    Din3 = params.Din3; invT = params.invT
+    A_term = params.A_term; kappa_term = params.kappa_term
     J = params.J; N = params.N
-    invT = vec(one(eltype(T)) ./ T)
     c_term     = c .^ (-reshape(invT, J, 1))
-    A_term     = A_hat .^ ( reshape(invT, J, 1))
     pf_term    = pf .^ ( reshape(invT, J, 1))
-    kappa_term = kappa_hat3 .^ (-reshape(invT, 1, J, 1))
-    @tullio cuda=256 Dinp3[n,j,i] := Din3[n,j,i]*c_term[j,i]*A_term[j,i]*kappa_term[n,j,i]*pf_term[j,n]
-    return reshape(Dinp3, J * N, N)
+    Dinp3 = reshape(Dinp, N, J, N)
+    @tullio cuda=256 Dinp3[n,j,i] = Din3[n,j,i]*c_term[j,i]*A_term[j,i]*kappa_term[n,j,i]*pf_term[j,n]
+    return Dinp
 end
 
 function price_update_sf(pf, params)
     W = params.W; T = params.T; B = params.B; G3 = params.G3
-    Din3 = params.Din3; A_hat = params.A_hat; kappa_hat3 = params.kappa_hat3
+    Din3 = params.Din3; invT = params.invT
+    A_term = params.A_term; kappa_term = params.kappa_term
     J = params.J; N = params.N
-    invT = vec(one(eltype(T)) ./ T)
     lp = log.(pf)
     @tullio cuda=256 tmp[j,n] := G3[k,j,n] * lp[k,n]
     lc = B .* log.(max.(W, eltype(W)(WFLOOR))) .+ (one(eltype(pf)) .- B) .* tmp
     c = exp.(lc)
     c_term     = c .^ (-reshape(invT, J, 1))
-    A_term     = A_hat .^ ( reshape(invT, J, 1))
-    kappa_term = kappa_hat3 .^ (-reshape(invT, 1, J, 1))
     @tullio cuda=256 ces[n,j] := Din3[n,j,i]*c_term[j,i]*A_term[j,i]*kappa_term[n,j,i]
     pf_new = permutedims(ces .^ (-reshape(vec(T), 1, J)), (2, 1))
     return pf_new, c
@@ -159,11 +163,11 @@ function LMC_sf(Xp, Dinp, params)
     return max.(W_new, eltype(W_new)(WFLOOR))
 end
 
-function equilibrium_step_sf(W, params, pf_initial, PQ_initial; inner_tol=1e-5)
+function equilibrium_step_sf(W, params, pf_initial, PQ_initial, Dinp; inner_tol=1e-5)
     temp_params = merge(params, (W = W,))
     pf, c, info_pf = PH_solve_sf(temp_params, pf_initial; tol=inner_tol, maxiters=2000, damp=0.2)
     info_pf.converged || error("PH_solve_sf did not converge: resid=$(info_pf.resid)")
-    Dinp = dinprime_sf(c, pf, temp_params)
+    dinprime_sf!(Dinp, c, pf, temp_params)
     all(isfinite.(Dinp)) || error("Dinp_sf non-finite")
     PQ, total_income_p, info_pq = manual_PQ_solve_sf(W, Dinp, params, PQ_initial; tol=inner_tol, maxiters=5000, damp=0.2)
     info_pq.converged || error("manual_PQ_solve_sf did not converge: resid=$(info_pq.resid)")
@@ -171,7 +175,7 @@ function equilibrium_step_sf(W, params, pf_initial, PQ_initial; inner_tol=1e-5)
     anchor = sum(W_new) / length(W_new)
     W_new = W_new ./ anchor                              # single scalar numeraire
     wage_residual = maximum(abs.(W_new .- W))
-    return W_new, pf, Dinp, PQ, total_income_p, wage_residual
+    return W_new, pf, PQ, total_income_p, wage_residual
 end
 
 function solve_counterfactual_gpu_sf(params; tol=1e-4, maxiters=1000,
@@ -191,9 +195,10 @@ function solve_counterfactual_gpu_sf(params; tol=1e-4, maxiters=1000,
     pf_eq = copy(pf_initial_gpu); Dinp_eq = copy(params_gpu.Din); PQ_eq = copy(PQ_initial_gpu)
     income_p = CUDA.zeros(Ttype, 1, params.N)
     for iter in 1:maxiters
-        W_new, pf_eq, Dinp_eq, PQ_eq, income_p, residual =
-            equilibrium_step_sf(W0, params_gpu, pf_initial_gpu, PQ_initial_gpu; inner_tol=inner_tol)
+        W_new, pf_eq, PQ_eq, income_p, residual =
+            equilibrium_step_sf(W0, params_gpu, pf_initial_gpu, PQ_initial_gpu, Dinp_eq; inner_tol=inner_tol)
         println("outer iteration ", iter, ", residual = ", residual)
+        flush(stdout)
         if residual < tol
             W0 = W_new; println("SF converged in ", iter, " iterations"); break
         end
