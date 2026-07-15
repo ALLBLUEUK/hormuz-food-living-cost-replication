@@ -14,7 +14,7 @@ using DelimitedFiles
 using Printf
 using Statistics
 
-const GATE_TOL = 1e-3
+const GATE_TOL = 1e-4
 const INNER_TOL = 1e-5
 const SHOCK_INNER_TOL = 1e-5
 const OUTER_DAMP = 0.03

@@ -15,6 +15,14 @@
     "middle_exposure_mean_cohd_pct": 1.3763886488,
     "high_exposure_mean_cohd_pct": 1.4980979216
   },
+  "figure1": {
+    "Staples": {"energy_pct": 2.12, "fertilizer_pct": 2.71, "cohd_weighted_upstream_pct": 0.72},
+    "Vegetables": {"energy_pct": 2.32, "fertilizer_pct": 4.00, "cohd_weighted_upstream_pct": 1.52},
+    "Fruits": {"energy_pct": 2.28, "fertilizer_pct": 3.29, "cohd_weighted_upstream_pct": 1.11},
+    "Animal foods": {"energy_pct": 2.26, "fertilizer_pct": 0.20, "cohd_weighted_upstream_pct": 0.64},
+    "Legumes": {"energy_pct": 2.19, "fertilizer_pct": 3.07, "cohd_weighted_upstream_pct": 0.58},
+    "Oils & fats": {"energy_pct": 1.48, "fertilizer_pct": 0.10, "cohd_weighted_upstream_pct": 0.06}
+  },
   "figure2": {
     "oil_stage1_pct": 28.2470700134,
     "oil_stage2_pct": 39.2827299101,
@@ -25,6 +33,27 @@
     "dap_map_stage2_pct": 2.4403325260,
     "ammonia_stage2_pct": 8.5777860041
   },
+  "figure2_food_groups": {
+    "Staples": {"median": 0.8448885340, "p25": 0.6455190385, "p75": 1.1645252348},
+    "Veg.": {"median": 1.0245784488, "p25": 0.6486714058, "p75": 1.3571012719},
+    "Fruits": {"median": 1.1001951308, "p25": 0.9843199721, "p75": 1.5637469259},
+    "Animal": {"median": 1.1984057715, "p25": 1.0125136536, "p75": 1.5239626949},
+    "Legumes": {"median": 0.9744286231, "p25": 0.8329861185, "p75": 1.1795454482},
+    "Oils": {"median": 1.0915463774, "p25": 0.9683223341, "p75": 1.3650456807},
+    "CoHD": {"median": 1.0540217180, "p25": 0.8888341831, "p75": 1.3970264901}
+  },
+  "figure3_top15": [
+    ["TKM", 11.63], ["PSE", 6.38], ["AFG", 4.72], ["TCD", 3.91],
+    ["KAZ", 3.82], ["COG", 3.40], ["AZE", 3.08], ["SYR", 2.90],
+    ["VEN", 2.78], ["UZB", 2.64], ["NGA", 2.59], ["AGO", 2.56],
+    ["PAK", 2.49], ["MNG", 2.35], ["DZA", 2.33]
+  ],
+  "figure4_top12": [
+    ["USA", 393, 1.45], ["CHN", 344, 1.86], ["JPN", 64, 1.52],
+    ["IND", 58, 1.79], ["DEU", 52, 1.19], ["RUS", 51, 2.66],
+    ["BRA", 42, 2.01], ["AUS", 39, 2.22], ["IDN", 36, 2.66],
+    ["GBR", 36, 1.14], ["CAN", 34, 1.67], ["FRA", 32, 1.13]
+  ],
   "figure5": {
     "oil_no_response_pct": 39.2827299101,
     "oil_release_pct": 33.2591602535,

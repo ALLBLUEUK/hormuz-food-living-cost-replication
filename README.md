@@ -56,7 +56,8 @@ FULL_REPRODUCTION_OK
 
 The first full run is slow because CUDA kernels compile and several large
 general-equilibrium systems are solved. The entry retries the known
-intermittent Windows CUDA compiler failure up to six times.
+intermittent Windows CUDA compiler failure up to six times. The verified full
+run took about 13 minutes on the RTX 3070 system described above.
 
 ## Fast check of included outputs
 
@@ -72,12 +73,14 @@ installed.
 
 ## Manuscript values checked
 
-The numerical comparison includes the Stage II world crude import-price
-increase of 39.28%, world gas increase of 33.49%, median CoHD increase of
-1.05%, positive global living-cost burden of US$1.630 trillion, United States
-burden of US$393.2 billion, China burden of US$343.7 billion, and the 12.79%
-reduction in mean CoHD growth under the emergency oil-supply response. Exact
-values and tolerances are in `data/expected_results/paper_targets.json`.
+The validator checks every required equilibrium-output file and its dimensions,
+the commodity-price tables, all reported Figure 1 input shares, the complete
+Figure 2 food-group distribution, the Figure 3 and Figure 4 rankings, and all
+three Figure 5 policy outcomes. Headline checks include the Stage II crude and
+gas import-price increases, the CoHD distribution, the US$1.630 trillion global
+living-cost burden, the country burdens, and the 12.8% reduction in mean CoHD
+growth under the emergency oil-supply response. Exact targets and tolerances
+are in `data/expected_results/paper_targets.json`.
 
 ## Data provenance
 

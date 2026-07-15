@@ -207,6 +207,10 @@ function solve_counterfactual_gpu_sf(params; tol=1e-4, maxiters=1000,
                   d .* log.(max.(W_new, Ttype(WFLOOR))))
         W0 = W0 ./ (sum(W0) / length(W0))
         pf_initial_gpu = pf_eq; PQ_initial_gpu = PQ_eq
+        if iter % 10 == 0
+            GC.gc(true)
+            CUDA.reclaim()
+        end
     end
     residual >= tol && error("SF outer iteration did not converge. residual=$residual")
     income_hat = vec(sum(W0 .* params_gpu.VAjn, dims=1)) ./ vec(params_gpu.VAn)   # country income hat
