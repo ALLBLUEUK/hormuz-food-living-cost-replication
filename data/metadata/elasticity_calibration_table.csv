@@ -1,0 +1,10 @@
+sector_index,sector,HS_product_anchor,long_run_theta_source,short_run_conversion,main_short_run_theta_in_T_raw,paper_rounded_theta
+26,Petroleum extraction,270900,12.55,ProTEE long-run theta x BLP short/long ratio 0.38,4.8,4.8
+27,Gas extraction,271111,66.33 raw ProTEE value flagged unusable,"short-run energy anchor, capped below oil because LNG is less substitutable",2.0,2.0
+64,Refined petroleum products,271019,6.46,ProTEE x 0.38,2.5,2.5
+38,Sulfur,250300 / HS25 mean,20.26,ProTEE HS25 fallback x 0.38,7.7,7.7
+65,Urea,310210,16.47,ProTEE x 0.38,6.3,6.3
+66,Other nitrogenous fertilizers,HS31 residual,20.26 proxy,HS31/HS25 proxy x 0.38,7.7,7.7
+67,DAP/MAP,310530/310540,27.47,ProTEE x 0.38,10.4,10.4
+68,Other fertilizers,HS31 residual,20.26 proxy,HS31/HS25 proxy x 0.38,7.7,7.7
+70,Ammonia,281410,14.83,ProTEE x 0.38,5.6,5.6

@@ -1,0 +1,6 @@
+code/python/__pycache__/
+data/raw_gloria/
+data/construction_work/
+*.tmp
+*.log
+*.zip

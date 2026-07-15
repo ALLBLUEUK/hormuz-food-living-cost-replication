@@ -1,0 +1,44 @@
+{
+  "main_summary": {
+    "reported_regions": 163,
+    "regions_with_positive_living_cost_change": 152,
+    "median_living_cost_pct": 1.4832296277,
+    "p90_living_cost_pct": 3.3203201869,
+    "positive_global_burden_usd_billion": 1630.3190625,
+    "usa_burden_usd_billion": 393.1645407,
+    "china_burden_usd_billion": 343.7210489,
+    "non_source_cohd_regions": 151,
+    "positive_non_source_cohd_regions": 148,
+    "median_non_source_cohd_pct": 1.0540217180,
+    "p90_non_source_cohd_pct": 2.1542440780,
+    "low_exposure_mean_cohd_pct": 1.0464820960,
+    "middle_exposure_mean_cohd_pct": 1.3763886488,
+    "high_exposure_mean_cohd_pct": 1.4980979216
+  },
+  "figure2": {
+    "oil_stage1_pct": 28.2470700134,
+    "oil_stage2_pct": 39.2827299101,
+    "oil_stage3_pct": 0.7122504388,
+    "gas_stage2_pct": 33.4875226273,
+    "sulfur_stage2_pct": 18.6708132834,
+    "urea_stage2_pct": 11.2295618644,
+    "dap_map_stage2_pct": 2.4403325260,
+    "ammonia_stage2_pct": 8.5777860041
+  },
+  "figure5": {
+    "oil_no_response_pct": 39.2827299101,
+    "oil_release_pct": 33.2591602535,
+    "mean_cohd_no_response_pct": 1.1725328636,
+    "mean_cohd_release_pct": 1.0226056694,
+    "positive_burden_no_response_usd_trillion": 1.4917980527,
+    "positive_burden_release_usd_trillion": 1.4130673443
+  },
+  "gulf_export_shares_pct": {
+    "oil_26": 42.265750,
+    "gas_27": 26.083115,
+    "sulfur_38": 47.166000,
+    "urea_65": 27.444000,
+    "dap_map_67": 17.349000,
+    "ammonia_70": 24.527000
+  }
+}

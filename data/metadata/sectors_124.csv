@@ -1,0 +1,125 @@
+sector_index,working_sector_name,gloria_parent_index,gloria_parent_name,construction
+1,Growing wheat,1,Growing wheat,unchanged
+2,Growing maize,2,Growing maize,unchanged
+3,Growing cereals n.e.c,3,Growing cereals n.e.c,unchanged
+4,Growing leguminous crops and oil seeds,4,Growing leguminous crops and oil seeds,unchanged
+5,Growing rice,5,Growing rice,unchanged
+6,"Growing vegetables, roots, tubers",6,"Growing vegetables, roots, tubers",unchanged
+7,Growing sugar beet and cane,7,Growing sugar beet and cane,unchanged
+8,Growing tobacco,8,Growing tobacco,unchanged
+9,Growing fibre crops,9,Growing fibre crops,unchanged
+10,Growing crops n.e.c.,10,Growing crops n.e.c.,unchanged
+11,Growing grapes,11,Growing grapes,unchanged
+12,Growing fruits and nuts,12,Growing fruits and nuts,unchanged
+13,"Growing beverage crops (coffee, tea etc)",13,"Growing beverage crops (coffee, tea etc)",unchanged
+14,"Growing spices, aromatic, drug and pharmaceutical crops",14,"Growing spices, aromatic, drug and pharmaceutical crops",unchanged
+15,Seeds and plant propagation,15,Seeds and plant propagation,unchanged
+16,Raising of cattle,16,Raising of cattle,unchanged
+17,Raising of sheep and goats,17,Raising of sheep and goats,unchanged
+18,Raising of swine/pigs,18,Raising of swine/pigs,unchanged
+19,Raising of poultry,19,Raising of poultry,unchanged
+20,Raising of animals n.e.c.; services to agriculture,20,Raising of animals n.e.c.; services to agriculture,unchanged
+21,Forestry and logging,21,Forestry and logging,unchanged
+22,Fishing,22,Fishing,unchanged
+23,Crustaceans and molluscs,23,Crustaceans and molluscs,unchanged
+24,Hard coal,24,Hard coal,unchanged
+25,Lignite and peat,25,Lignite and peat,unchanged
+26,Petroleum extraction,26,Petroleum extraction,unchanged
+27,Gas extraction,27,Gas extraction,unchanged
+28,Iron ores,28,Iron ores,unchanged
+29,Uranium ores,29,Uranium ores,unchanged
+30,Aluminium ore,30,Aluminium ore,unchanged
+31,Copper ores,31,Copper ores,unchanged
+32,Gold ores,32,Gold ores,unchanged
+33,Lead/zinc/silver ores,33,Lead/zinc/silver ores,unchanged
+34,Nickel ores,34,Nickel ores,unchanged
+35,Tin ores,35,Tin ores,unchanged
+36,Other non-ferrous ores,36,Other non-ferrous ores,unchanged
+37,"Quarrying of stone, sand and clay",37,"Quarrying of stone, sand and clay",unchanged
+38,Sulfur,38,Chemical and fertilizer minerals,target_product
+39,Other chemical and fertilizer minerals,38,Chemical and fertilizer minerals,residual_parent
+40,Extraction of salt,39,Extraction of salt,unchanged
+41,Mining and quarrying n.e.c.; services to mining,40,Mining and quarrying n.e.c.; services to mining,unchanged
+42,Beef meat,41,Beef meat,unchanged
+43,Sheep meat,42,Sheep meat,unchanged
+44,Pork,43,Pork,unchanged
+45,Poultry meat,44,Poultry meat,unchanged
+46,Other meat products,45,Other meat products,unchanged
+47,Fish products,46,Fish products,unchanged
+48,Cereal products,47,Cereal products,unchanged
+49,Vegetable products,48,Vegetable products,unchanged
+50,Fruit products,49,Fruit products,unchanged
+51,Food products and feeds n.e.c.,50,Food products and feeds n.e.c.,unchanged
+52,"Sugar refining; cocoa, chocolate and confectionery",51,"Sugar refining; cocoa, chocolate and confectionery",unchanged
+53,Animal oils and fats,52,Animal oils and fats,unchanged
+54,Vegetable oils and fats,53,Vegetable oils and fats,unchanged
+55,Dairy products,54,Dairy products,unchanged
+56,Alcoholic and other  beverages,55,Alcoholic and other  beverages,unchanged
+57,Tobacco products,56,Tobacco products,unchanged
+58,Textiles and clothing,57,Textiles and clothing,unchanged
+59,Leather and footwear,58,Leather and footwear,unchanged
+60,Sawmill products,59,Sawmill products,unchanged
+61,Pulp and paper,60,Pulp and paper,unchanged
+62,Printing,61,Printing,unchanged
+63,Coke oven products,62,Coke oven products,unchanged
+64,Refined petroleum products,63,Refined petroleum products,unchanged
+65,Urea,64,Nitrogenous fertilizers,target_product
+66,Other nitrogenous fertilizers,64,Nitrogenous fertilizers,residual_parent
+67,DAP/MAP,65,Non-nitrogenous and mixed fertilizers,target_product
+68,Other non-nitrogenous and mixed fertilizers,65,Non-nitrogenous and mixed fertilizers,residual_parent
+69,Basic petrochemical products,66,Basic petrochemical products,unchanged
+70,Ammonia,67,Basic inorganic chemicals,target_product
+71,Other basic inorganic chemicals,67,Basic inorganic chemicals,residual_parent
+72,Basic organic chemicals,68,Basic organic chemicals,unchanged
+73,Pharmaceuticals and medicinal products,69,Pharmaceuticals and medicinal products,unchanged
+74,"Dyes, paints, glues, detergents and other chemical products",70,"Dyes, paints, glues, detergents and other chemical products",unchanged
+75,Rubber products,71,Rubber products,unchanged
+76,Plastic products,72,Plastic products,unchanged
+77,Clay building materials,73,Clay building materials,unchanged
+78,Glass and other ceramics n.e.c.,74,Glass and other ceramics n.e.c.,unchanged
+79,"Cement, lime and plaster products",75,"Cement, lime and plaster products",unchanged
+80,Other non-metallic mineral products n.e.c.,76,Other non-metallic mineral products n.e.c.,unchanged
+81,Basic iron and steel,77,Basic iron and steel,unchanged
+82,Basic aluminium,78,Basic aluminium,unchanged
+83,Basic Copper,79,Basic Copper,unchanged
+84,Basic Gold,80,Basic Gold,unchanged
+85,Basic lead/zinc/silver,81,Basic lead/zinc/silver,unchanged
+86,Basic nickel,82,Basic nickel,unchanged
+87,Basic tin,83,Basic tin,unchanged
+88,Basic non-ferrous metals n.e.c.,84,Basic non-ferrous metals n.e.c.,unchanged
+89,Fabricated metal products,85,Fabricated metal products,unchanged
+90,Machinery and equipment,86,Machinery and equipment,unchanged
+91,"Motor vehicles, trailers and semi-trailers",87,"Motor vehicles, trailers and semi-trailers",unchanged
+92,Other transport equipment,88,Other transport equipment,unchanged
+93,Repair and installation of machinery and equipment (service),89,Repair and installation of machinery and equipment (service),unchanged
+94,Computers; electronic products; optical and precision instruments,90,Computers; electronic products; optical and precision instruments,unchanged
+95,Electrical equipment,91,Electrical equipment,unchanged
+96,Furniture and other manufacturing n.e.c,92,Furniture and other manufacturing n.e.c,unchanged
+97,"Electric power generation, transmission and distribution",93,"Electric power generation, transmission and distribution",unchanged
+98,Distribution of gaseous fuels through mains,94,Distribution of gaseous fuels through mains,unchanged
+99,"Water collection, treatment and supply; sewerage",95,"Water collection, treatment and supply; sewerage",unchanged
+100,"Waste collection, treatment, and disposal",96,"Waste collection, treatment, and disposal",unchanged
+101,Materials recovery,97,Materials recovery,unchanged
+102,Building construction,98,Building construction,unchanged
+103,Civil engineering construction,99,Civil engineering construction,unchanged
+104,Wholesale and retail trade; repair of motor vehicles and motorcycles,100,Wholesale and retail trade; repair of motor vehicles and motorcycles,unchanged
+105,Road transport,101,Road transport,unchanged
+106,Rail transport,102,Rail transport,unchanged
+107,Transport via pipeline,103,Transport via pipeline,unchanged
+108,Water transport,104,Water transport,unchanged
+109,Air transport,105,Air transport,unchanged
+110,Services to transport,106,Services to transport,unchanged
+111,Postal and courier services,107,Postal and courier services,unchanged
+112,Hospitality,108,Hospitality,unchanged
+113,Publishing,109,Publishing,unchanged
+114,Telecommunications,110,Telecommunications,unchanged
+115,Information services,111,Information services,unchanged
+116,Finance and insurance,112,Finance and insurance,unchanged
+117,Property and real estate,113,Property and real estate,unchanged
+118,"Professional, scientific and technical services",114,"Professional, scientific and technical services",unchanged
+119,Administrative services,115,Administrative services,unchanged
+120,Government; social security; defence; public order,116,Government; social security; defence; public order,unchanged
+121,Education,117,Education,unchanged
+122,Human health and social work activities,118,Human health and social work activities,unchanged
+123,"Arts, entertainment and recreation",119,"Arts, entertainment and recreation",unchanged
+124,Other services,120,Other services,unchanged
